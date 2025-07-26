@@ -1,0 +1,22 @@
+"use client"
+import { SidebarTrigger, useSidebar } from "@/components/ui/sidebar"
+import { LanguageSwitcher } from "@/components/language-switcher"
+import { UserNav } from "@/components/user-nav"
+
+export function Header() {
+  const { isMobile } = useSidebar()
+  return (
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
+      {isMobile ? <SidebarTrigger /> : <div className="w-7 h-7"/>}
+      
+      <div className="flex-1">
+        {/* Page title could go here */}
+      </div>
+
+      <div className="flex items-center gap-4">
+        <LanguageSwitcher />
+        <UserNav />
+      </div>
+    </header>
+  )
+}
